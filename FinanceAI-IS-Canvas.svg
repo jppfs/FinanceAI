@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060" role="img" aria-labelledby="title desc">
+  <title id="title">IS Canvas do FinanceAI</title>
+  <desc id="desc">Canvas do organizador financeiro FinanceAI com ferramentas, entradas, saídas, proposta de valor, equipe, stakeholders, clientes, custos, receitas e riscos éticos.</desc>
+  <defs>
+    <style>
+      .bg{fill:#fff}.title{font:700 43px Georgia,serif;fill:#18335f}.subtitle{font:italic 19px Arial,sans-serif;fill:#50617a}.rule{stroke:#3568b2;stroke-width:3}.card{fill:#fff;stroke:#bdcde0;stroke-width:2;rx:9}.value{fill:#eaf2fc;stroke:#4d8ed1;stroke-width:2.5;rx:9}.bottom{fill:#fff;stroke:#bdcde0;stroke-width:2;rx:9}.heading{font:700 19px Georgia,serif;fill:#18335f}.valueHeading{font:700 19px Georgia,serif;fill:#08756b}.body{font:15px Arial,sans-serif;fill:#26364a}.bold{font-weight:700}.bullet{font:18px Arial,sans-serif;fill:#284c79}.riskHeading{font:700 17px Georgia,serif;fill:#9b4d32}.riskBullet{font:15px Arial,sans-serif;fill:#5b3d34}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="1060"/>
+  <text class="title" x="48" y="62">IS Canvas do Projeto</text>
+  <text class="subtitle" x="49" y="100">FinanceAI — Organizador financeiro</text>
+  <line class="rule" x1="48" y1="122" x2="1552" y2="122"/>
+
+  <!-- Ferramentas -->
+  <rect class="card" x="48" y="144" width="276" height="650"/>
+  <text class="heading" x="186" y="178" text-anchor="middle">FERRAMENTAS IA</text>
+  <text class="bullet" x="66" y="218">•</text><text class="body bold" x="89" y="218">OCR — Tesseract.js</text>
+  <text class="body" x="89" y="240">Lê texto de notas fiscais</text><text class="body" x="89" y="260">no navegador; sugere</text><text class="body" x="89" y="280">descrição e valor.</text>
+  <text class="bullet" x="66" y="320">•</text><text class="body bold" x="89" y="320">Speech-to-Text</text>
+  <text class="body" x="89" y="342">Web Speech API converte</text><text class="body" x="89" y="362">fala em texto.</text>
+  <text class="bullet" x="66" y="402">•</text><text class="body bold" x="89" y="402">IA generativa</text>
+  <text class="body" x="89" y="424">Google Gemini resume</text><text class="body" x="89" y="444">as despesas registradas.</text>
+  <text class="bullet" x="66" y="484">•</text><text class="body bold" x="89" y="484">Tecnologias</text>
+  <text class="body" x="89" y="506">HTML, CSS e JavaScript;</text><text class="body" x="89" y="526">histórico em localStorage.</text>
+  <text class="bullet" x="66" y="566">•</text><text class="body bold" x="89" y="566">Chave da API</text>
+  <text class="body" x="89" y="588">Informada pelo testador;</text><text class="body" x="89" y="608">não fica fixa no código.</text>
+
+  <!-- Entradas e saídas -->
+  <rect class="card" x="340" y="144" width="276" height="315"/>
+  <text class="heading" x="478" y="178" text-anchor="middle">ENTRADAS</text>
+  <text class="bullet" x="358" y="218">•</text><text class="body" x="381" y="218">Descrição, valor e</text><text class="body" x="381" y="238">categoria digitados.</text>
+  <text class="bullet" x="358" y="278">•</text><text class="body" x="381" y="278">Imagem de nota fiscal</text><text class="body" x="381" y="298">selecionada pelo usuário.</text>
+  <text class="bullet" x="358" y="338">•</text><text class="body" x="381" y="338">Fala captada pelo</text><text class="body" x="381" y="358">microfone do navegador.</text>
+  <text class="bullet" x="358" y="398">•</text><text class="body" x="381" y="398">Chave Gemini e</text><text class="body" x="381" y="418">consentimento para envio.</text>
+
+  <rect class="card" x="340" y="475" width="276" height="319"/>
+  <text class="heading" x="478" y="509" text-anchor="middle">SAÍDAS</text>
+  <text class="bullet" x="358" y="549">•</text><text class="body" x="381" y="549">Sugestões de descrição</text><text class="body" x="381" y="569">e valor extraídas por OCR.</text>
+  <text class="bullet" x="358" y="609">•</text><text class="body" x="381" y="609">Texto transcrito por voz</text><text class="body" x="381" y="629">para revisão do usuário.</text>
+  <text class="bullet" x="358" y="669">•</text><text class="body" x="381" y="669">Histórico local e total</text><text class="body" x="381" y="689">das despesas.</text>
+  <text class="bullet" x="358" y="729">•</text><text class="body" x="381" y="729">Relatório textual com</text><text class="body" x="381" y="749">resumo e observações.</text>
+
+  <!-- Proposta de valor -->
+  <rect class="value" x="632" y="144" width="336" height="650"/>
+  <text class="valueHeading" x="800" y="178" text-anchor="middle">PROPOSIÇÃO DE VALOR</text>
+  <text class="bullet" x="654" y="222">•</text><text class="body bold" x="678" y="222">Registro simples</text>
+  <text class="body" x="678" y="246">Adiciona gastos digitando,</text><text class="body" x="678" y="268">falando ou lendo uma nota.</text>
+  <text class="bullet" x="654" y="316">•</text><text class="body bold" x="678" y="316">Organização em um lugar</text>
+  <text class="body" x="678" y="340">Mantém histórico local,</text><text class="body" x="678" y="362">categorias e total registrado.</text>
+  <text class="bullet" x="654" y="410">•</text><text class="body bold" x="678" y="410">Apoio para compreender</text>
+  <text class="body" x="678" y="434">O Gemini resume os gastos</text><text class="body" x="678" y="456">e destaca observações.</text>
+  <text class="bullet" x="654" y="504">•</text><text class="body bold" x="678" y="504">Controle do usuário</text>
+  <text class="body" x="678" y="528">Confirma os dados extraídos</text><text class="body" x="678" y="550">e autoriza o envio do resumo.</text>
+  <text class="bullet" x="654" y="598">•</text><text class="body bold" x="678" y="598">Escopo educativo</text>
+  <text class="body" x="678" y="622">Organiza despesas; não faz</text><text class="body" x="678" y="644">aconselhamento financeiro.</text>
+
+  <!-- Equipe e stakeholders -->
+  <rect class="card" x="984" y="144" width="276" height="315"/>
+  <text class="heading" x="1122" y="178" text-anchor="middle">EQUIPE</text>
+  <text class="bullet" x="1002" y="218">•</text><text class="body" x="1025" y="218">Desenvolvimento da</text><text class="body" x="1025" y="238">página e do fluxo.</text>
+  <text class="bullet" x="1002" y="278">•</text><text class="body" x="1025" y="278">Integração OCR, voz</text><text class="body" x="1025" y="298">e Gemini.</text>
+  <text class="bullet" x="1002" y="338">•</text><text class="body" x="1025" y="338">Testes, revisão dos</text><text class="body" x="1025" y="358">resultados e apresentação.</text>
+
+  <rect class="card" x="984" y="475" width="276" height="319"/>
+  <text class="heading" x="1122" y="509" text-anchor="middle">STAKEHOLDERS</text>
+  <text class="bullet" x="1002" y="549">•</text><text class="body" x="1025" y="549">Usuários que registram</text><text class="body" x="1025" y="569">gastos pessoais.</text>
+  <text class="bullet" x="1002" y="609">•</text><text class="body" x="1025" y="609">Equipe e professor da</text><text class="body" x="1025" y="629">disciplina.</text>
+  <text class="bullet" x="1002" y="669">•</text><text class="body" x="1025" y="669">Google Gemini / AI Studio.</text>
+  <text class="bullet" x="1002" y="709">•</text><text class="body" x="1025" y="709">Tesseract.js e serviços</text><text class="body" x="1025" y="729">de voz do navegador.</text>
+
+  <!-- Clientes -->
+  <rect class="card" x="1276" y="144" width="276" height="650"/>
+  <text class="heading" x="1414" y="178" text-anchor="middle">CLIENTES</text>
+  <text class="body bold" x="1298" y="220">Público principal:</text>
+  <text class="body" x="1298" y="246">pessoas que querem</text><text class="body" x="1298" y="268">organizar despesas do</text><text class="body" x="1298" y="290">dia a dia.</text>
+  <text class="body bold" x="1298" y="340">Usuários do MVP:</text>
+  <text class="body" x="1298" y="366">alunos, avaliadores e</text><text class="body" x="1298" y="388">participantes da demonstração.</text>
+  <text class="body bold" x="1298" y="438">Necessidade:</text>
+  <text class="body" x="1298" y="464">registrar gastos com</text><text class="body" x="1298" y="486">agilidade e visualizar</text><text class="body" x="1298" y="508">um resumo simples.</text>
+
+  <!-- Custos e receitas -->
+  <rect class="bottom" x="48" y="814" width="495" height="205"/>
+  <text class="heading" x="295" y="847" text-anchor="middle">CUSTOS</text>
+  <text class="body" x="68" y="883"><tspan class="bold">Desenvolvimento:</tspan> tempo da equipe e manutenção.</text>
+  <text class="body" x="68" y="915"><tspan class="bold">Infraestrutura:</tspan> hospedagem e conexão à internet.</text>
+  <text class="body" x="68" y="947"><tspan class="bold">IA:</tspan> uso da API Gemini conforme limites e cobrança</text>
+  <text class="body" x="68" y="969">da conta; OCR e voz dependem das ferramentas usadas.</text>
+
+  <rect class="bottom" x="559" y="814" width="495" height="205"/>
+  <text class="heading" x="806" y="847" text-anchor="middle">RECEITAS</text>
+  <text class="body bold" x="579" y="883">Sem receita no MVP acadêmico.</text>
+  <text class="body" x="579" y="915">O protótipo é desenvolvido para demonstração</text>
+  <text class="body" x="579" y="937">e avaliação da disciplina; não há cobrança</text>
+  <text class="body" x="579" y="959">nem modelo comercial implementado.</text>
+
+  <!-- Riscos éticos -->
+  <rect x="1070" y="814" width="482" height="205" fill="#fff9f5" stroke="#d9b9a8" stroke-width="2" rx="9"/>
+  <text class="riskHeading" x="1311" y="847" text-anchor="middle">RISCOS ÉTICOS E CONTROLES</text>
+  <text class="riskBullet" x="1090" y="881">• Privacidade: evitar dados pessoais; Gemini só recebe</text><text class="riskBullet" x="1107" y="901">gastos após consentimento.</text>
+  <text class="riskBullet" x="1090" y="927">• Erros de OCR/voz/IA: usuário revisa antes de salvar</text><text class="riskBullet" x="1107" y="947">ou agir com base no resumo.</text>
+  <text class="riskBullet" x="1090" y="973">• Chave no navegador: usar chave de teste e revogar após</text><text class="riskBullet" x="1107" y="993">a apresentação; IA não dá aconselhamento financeiro.</text>
+</svg>

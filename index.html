@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FinanceAI - Organizador financeiro</title>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 16px; color: #222; }
+        section { border: 1px solid #ccc; border-radius: 8px; padding: 16px; margin: 16px 0; }
+        label { display: block; margin: 10px 0 4px; }
+        input, select, button { padding: 8px; margin: 4px 0; }
+        input[type="text"], input[type="number"], input[type="password"] { width: min(100%, 360px); }
+        button { cursor: pointer; }
+        li { margin: 8px 0; }
+        .aviso { background: #fff5d7; padding: 10px; }
+        #status, #ocrStatus, #vozStatus { min-height: 20px; }
+    </style>
+</head>
+<body>
+
+    <h1>FinanceAI - Organizador financeiro</h1>
+    <p>Registre gastos, leia notas fiscais e gere um resumo das despesas.</p>
+
+    <p class="aviso"><strong>Privacidade:</strong> não envie imagens ou textos com CPF, endereço ou dados de cartão. Confira as informações antes de salvar. Resultados da IA podem conter erros.</p>
+
+    <section>
+        <h2>1. Registrar gasto por voz</h2>
+        <button id="btnVoz" type="button" onclick="registrarPorVoz()">Falar gasto</button>
+        <p id="vozStatus" aria-live="polite">Exemplo: “Almoço, 35 reais”.</p>
+        <p>O áudio pode ser processado pelo serviço de voz do navegador.</p>
+    </section>
+
+    <section>
+        <h2>2. Ler nota fiscal (OCR)</h2>
+        <label for="nota">Escolha uma imagem da nota:</label>
+        <input id="nota" type="file" accept="image/png,image/jpeg,image/webp">
+        <button type="button" onclick="lerNota()">Ler imagem</button>
+        <p id="ocrStatus" aria-live="polite"></p>
+    </section>
+
+    <section>
+        <h2>3. Conferir e salvar gasto</h2>
+        <form id="formGasto">
+            <label for="descricao">Descrição:</label>
+            <input id="descricao" type="text" maxlength="80" required>
+
+            <label for="valor">Valor em reais:</label>
+            <input id="valor" type="number" min="0.01" step="0.01" required>
+
+            <label for="categoria">Categoria:</label>
+            <select id="categoria">
+                <option>Alimentação</option><option>Transporte</option><option>Moradia</option>
+                <option>Saúde</option><option>Educação</option><option>Lazer</option><option>Outros</option>
+            </select>
+            <button type="submit">Salvar gasto</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Histórico</h2>
+        <p>Total registrado: <strong id="total">R$ 0,00</strong></p>
+        <ul id="historico"></ul>
+        <button type="button" onclick="apagarHistorico()">Apagar histórico</button>
+    </section>
+
+    <section>
+        <h2>4. Relatório com IA generativa</h2>
+        <label for="apiKey">Chave da API Google AI Studio:</label>
+        <input id="apiKey" type="password" autocomplete="off" placeholder="Cole sua chave aqui">
+        <p><label><input id="consentimento" type="checkbox"> Autorizo enviar descrições, categorias, datas e valores ao Google Gemini para gerar o relatório.</label></p>
+        <button id="btnRelatorio" type="button" onclick="gerarRelatorio()">Gerar relatório</button>
+        <p id="status" aria-live="polite"></p>
+        <div id="relatorio"></div>
+    </section>
+
+    <script>
+        // localStorage guarda os gastos neste navegador mesmo depois de fechar a página.
+        // Como ele salva apenas texto, JSON.parse transforma esse texto de volta em lista.
+        // A chave da API não é guardada aqui: o testador a digita quando pede o relatório.
+        let gastos = JSON.parse(localStorage.getItem("financeai") || "[]");
+
+        // Atualiza a lista mostrada na tela e recalcula a soma de todos os gastos.
+        function mostrarGastos() {
+            const lista = document.getElementById("historico");
+            lista.innerHTML = "";
+            let total = 0;
+
+            // Percorre cada gasto salvo, soma o valor e cria uma linha na lista.
+            gastos.forEach(function(gasto) {
+                total += Number(gasto.valor);
+                const item = document.createElement("li");
+                // textContent mostra os dados como texto, sem interpretá-los como HTML.
+                item.textContent = gasto.descricao + " - " + gasto.categoria + " - " + gasto.data + " - R$ " + Number(gasto.valor).toFixed(2);
+                lista.appendChild(item);
+            });
+
+            // Apresenta a soma no formato de moeda usado no Brasil.
+            document.getElementById("total").textContent = total.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        document.getElementById("formGasto").addEventListener("submit", function(event) {
+            // O evento submit acontece ao clicar em Salvar. Evitamos recarregar a página.
+            event.preventDefault();
+            // Lê os campos. trim() remove espaços extras no começo e no fim da descrição.
+            const descricao = document.getElementById("descricao").value.trim();
+            const valor = Number(document.getElementById("valor").value);
+
+            // Interrompe o salvamento se faltar descrição ou se o valor não for positivo.
+            if (!descricao || valor <= 0) {
+                document.getElementById("status").textContent = "Informe uma descrição e um valor válido.";
+                return;
+            }
+
+            // Cada lançamento é um objeto com as informações que aparecem no histórico.
+            gastos.push({
+                descricao: descricao,
+                valor: valor,
+                categoria: document.getElementById("categoria").value,
+                data: new Date().toLocaleDateString("pt-BR")
+            });
+            // JSON.stringify converte a lista para texto, formato aceito pelo localStorage.
+            localStorage.setItem("financeai", JSON.stringify(gastos));
+            mostrarGastos();
+            event.target.reset();
+            document.getElementById("status").textContent = "Gasto salvo.";
+        });
+
+        function apagarHistorico() {
+            gastos = [];
+            // Remove também a cópia salva, para que os gastos não voltem ao reabrir a página.
+            localStorage.removeItem("financeai");
+            mostrarGastos();
+        }
+
+        // Speech-to-Text: transforma fala em texto usando a função do navegador.
+        function registrarPorVoz() {
+            // Alguns navegadores usam o nome padrão; outros usam o prefixo webkit.
+            const Reconhecimento = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!Reconhecimento) {
+                document.getElementById("vozStatus").textContent = "Este navegador não oferece reconhecimento de voz. Tente Chrome ou Edge.";
+                return;
+            }
+
+            const voz = new Reconhecimento();
+            // Define português do Brasil para que o navegador reconheça o idioma esperado.
+            voz.lang = "pt-BR";
+            voz.onresult = function(event) {
+                // Quando a fala termina, o navegador entrega a transcrição neste evento.
+                const texto = event.results[0][0].transcript;
+                document.getElementById("descricao").value = texto;
+                // Esta expressão procura um número como 35 ou 35,50 no texto reconhecido.
+                const numero = texto.match(/\d+(?:[.,]\d{1,2})?/);
+                if (numero) document.getElementById("valor").value = numero[0].replace(",", ".");
+                // A voz só preenche o formulário. A pessoa ainda confere e salva manualmente.
+                document.getElementById("vozStatus").textContent = "Texto reconhecido. Confira descrição e valor antes de salvar: " + texto;
+            };
+            voz.onerror = function(event) {
+                document.getElementById("vozStatus").textContent = "Erro no reconhecimento de voz: " + event.error;
+            };
+            document.getElementById("vozStatus").textContent = "Ouvindo...";
+            voz.start();
+        }
+
+        // OCR (reconhecimento óptico de caracteres) transforma a imagem em texto.
+        // Depois, o programa usa esse texto para sugerir descrição e valor.
+        // async permite usar await: a página espera o OCR terminar sem travar toda a interface.
+        async function lerNota() {
+            // files[0] pega o primeiro arquivo escolhido no campo de imagem.
+            const arquivo = document.getElementById("nota").files[0];
+            const status = document.getElementById("ocrStatus");
+            if (!arquivo) {
+                status.textContent = "Escolha uma imagem primeiro.";
+                return;
+            }
+            if (!window.Tesseract) {
+                status.textContent = "OCR indisponível. Verifique a conexão e tente novamente.";
+                return;
+            }
+
+            let worker;
+            // try executa o OCR; catch mostra erro; finally encerra o worker em qualquer caso.
+            try {
+                status.textContent = "Lendo imagem...";
+                // createWorker prepara o OCR em português; await espera o carregamento terminar.
+                worker = await Tesseract.createWorker("por");
+                const resultado = await worker.recognize(arquivo);
+                const texto = resultado.data.text;
+                // Separa o texto reconhecido em linhas e remove linhas vazias.
+                const linhas = texto.split("\n").map(linha => linha.trim()).filter(Boolean);
+                document.getElementById("descricao").value = linhas[0] || "Compra da nota";
+
+                // Tenta achar uma linha com a palavra total. Se não achar, procura na nota toda.
+                const linhaTotal = linhas.find(linha => /total|valor a pagar/i.test(linha)) || texto;
+                // Localiza valores com duas casas decimais, como 18,90.
+                const valores = linhaTotal.match(/\d+[.,]\d{2}/g);
+                if (valores && valores.length > 0) {
+                    // O campo numérico espera ponto como separador decimal.
+                    document.getElementById("valor").value = valores[valores.length - 1].replace(",", ".");
+                }
+                status.textContent = "Sugestão preenchida. Confira os campos antes de salvar.";
+            } catch (erro) {
+                status.textContent = "Erro no OCR. Tente outra imagem mais nítida.";
+            } finally {
+                // Encerra o leitor para liberar os recursos usados pelo OCR.
+                if (worker) await worker.terminate();
+            }
+        }
+
+        // IA generativa: envia apenas os gastos, após autorização do usuário.
+        // async é usado porque a resposta do Gemini chega pela internet e demora um pouco.
+        async function gerarRelatorio() {
+            const chave = document.getElementById("apiKey").value.trim();
+            const status = document.getElementById("status");
+            if (!chave) { status.textContent = "Informe a chave da API."; return; }
+            if (!document.getElementById("consentimento").checked) { status.textContent = "Autorize o envio dos gastos para gerar o relatório."; return; }
+            if (gastos.length === 0) { status.textContent = "Salve ao menos um gasto primeiro."; return; }
+
+            document.getElementById("btnRelatorio").disabled = true;
+            status.textContent = "Gerando relatório...";
+            // Seleciona somente os dados usados no resumo. A imagem da nota não é enviada.
+            const dados = gastos.map(gasto => ({ descricao: gasto.descricao, categoria: gasto.categoria, data: gasto.data, valor: gasto.valor }));
+            // O prompt explica ao Gemini qual tarefa executar e quais assuntos evitar.
+            const prompt = "Organize estes gastos em um resumo simples em português. Informe o total, a categoria com maior gasto e observações descritivas. Não invente informações, não preveja gastos nem recomende investimentos, crédito ou decisões financeiras. Recuse pedidos fora do escopo de organização destas despesas. Se algo estiver incerto, diga que deve ser conferido. Dados: " + JSON.stringify(dados);
+
+            try {
+                // fetch envia uma requisição web para o Gemini. POST envia os dados no corpo.
+                const resposta = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent", {
+                    method: "POST",
+                    // A chave vai no cabeçalho. O corpo contém o prompt no formato esperado pela API.
+                    headers: { "Content-Type": "application/json", "x-goog-api-key": chave },
+                    // A API espera o texto dentro desta estrutura: contents -> parts -> text.
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+                // Converte a resposta da API de JSON para um objeto JavaScript.
+                const dadosResposta = await resposta.json();
+                // Se a API retornar erro, mostra o código para ajudar a corrigir.
+                if (!resposta.ok) throw new Error("Erro da API (" + resposta.status + "). Confira a chave e tente novamente.");
+                // Procura o texto dentro do primeiro resultado (candidate) retornado pelo modelo.
+                const texto = dadosResposta.candidates[0].content.parts[0].text;
+                document.getElementById("relatorio").textContent = texto;
+                status.textContent = "Relatório gerado. Confira os dados.";
+            } catch (erro) {
+                status.textContent = "Não foi possível gerar o relatório. " + erro.message;
+            } finally {
+                // Reativa o botão mesmo se a chamada à API der erro.
+                document.getElementById("btnRelatorio").disabled = false;
+            }
+        }
+
+        // No início, desenha na tela os lançamentos que já estavam salvos.
+        mostrarGastos();
+    </script>
+</body>
+</html>
