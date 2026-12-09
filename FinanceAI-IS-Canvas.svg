@@ -57,16 +57,16 @@
   <!-- Equipe e stakeholders -->
   <rect class="card" x="984" y="144" width="276" height="315"/>
   <text class="heading" x="1122" y="178" text-anchor="middle">EQUIPE</text>
-  <text class="bullet" x="1002" y="218">•</text><text class="body" x="1025" y="218">Desenvolvimento da</text><text class="body" x="1025" y="238">página e do fluxo.</text>
-  <text class="bullet" x="1002" y="278">•</text><text class="body" x="1025" y="278">Integração OCR, voz</text><text class="body" x="1025" y="298">e Gemini.</text>
-  <text class="bullet" x="1002" y="338">•</text><text class="body" x="1025" y="338">Testes, revisão dos</text><text class="body" x="1025" y="358">resultados e apresentação.</text>
+  <text class="bullet" x="1002" y="218">•</text><text class="body" x="1025" y="218">Desenvolvedores front-end</text><text class="body" x="1025" y="238">e integrações.</text>
+  <text class="bullet" x="1002" y="278">•</text><text class="body" x="1025" y="278">Especialistas em IA e dados</text><text class="body" x="1025" y="298">para OCR, voz e Gemini.</text>
+  <text class="bullet" x="1002" y="338">•</text><text class="body" x="1025" y="338">Produto e UX</text><text class="body" x="1025" y="358">para a experiência do usuário.</text>
 
   <rect class="card" x="984" y="475" width="276" height="319"/>
   <text class="heading" x="1122" y="509" text-anchor="middle">STAKEHOLDERS</text>
-  <text class="bullet" x="1002" y="549">•</text><text class="body" x="1025" y="549">Usuários que registram</text><text class="body" x="1025" y="569">gastos pessoais.</text>
-  <text class="bullet" x="1002" y="609">•</text><text class="body" x="1025" y="609">Equipe e professor da</text><text class="body" x="1025" y="629">disciplina.</text>
-  <text class="bullet" x="1002" y="669">•</text><text class="body" x="1025" y="669">Google Gemini / AI Studio.</text>
-  <text class="bullet" x="1002" y="709">•</text><text class="body" x="1025" y="709">Tesseract.js e serviços</text><text class="body" x="1025" y="729">de voz do navegador.</text>
+  <text class="bullet" x="1002" y="549">•</text><text class="body" x="1025" y="549">Usuários que organizam</text><text class="body" x="1025" y="569">gastos pessoais.</text>
+  <text class="bullet" x="1002" y="609">•</text><text class="body" x="1025" y="609">Equipe de produto e</text><text class="body" x="1025" y="629">desenvolvimento.</text>
+  <text class="bullet" x="1002" y="669">•</text><text class="body" x="1025" y="669">Google Gemini e APIs</text><text class="body" x="1025" y="689">de reconhecimento de voz.</text>
+  <text class="bullet" x="1002" y="709">•</text><text class="body" x="1025" y="709">Hospedagem e serviços</text><text class="body" x="1025" y="729">de infraestrutura web.</text>
 
   <!-- Clientes -->
   <rect class="card" x="1276" y="144" width="276" height="650"/>
