@@ -39,7 +39,7 @@ Uma ferramenta de IA generativa foi usada como apoio na implementação do proje
 
 ### Como a dupla testou e validou
 
-Cada funcionalidade foi testada pela dupla no navegador usado na apresentação, incluindo cenários de falha, e só foi considerada pronta depois de validada.
+Cada funcionalidade foi testada pela dupla no navegador usado na apresentação, incluindo cenários de falha, e só foi considerada pronta depois de validada
 
 | Funcionalidade | Testes realizados | Critério de validação | Status |
 
