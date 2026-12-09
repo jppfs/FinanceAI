@@ -88,10 +88,10 @@
 
   <rect class="bottom" x="559" y="814" width="495" height="205"/>
   <text class="heading" x="806" y="847" text-anchor="middle">RECEITAS</text>
-  <text class="body bold" x="579" y="883">Sem receita no MVP acadêmico.</text>
-  <text class="body" x="579" y="915">O protótipo é desenvolvido para demonstração</text>
-  <text class="body" x="579" y="937">e avaliação da disciplina; não há cobrança</text>
-  <text class="body" x="579" y="959">nem modelo comercial implementado.</text>
+  <text class="body bold" x="579" y="883">Modelo de assinatura mensal ou anual.</text>
+  <text class="body" x="579" y="915">Acesso às ferramentas de organização</text>
+  <text class="body" x="579" y="937">e aos relatórios financeiros do FinanceAI.</text>
+  <text class="body" x="579" y="959">Planos para usuários do aplicativo.</text>
 
   <!-- Riscos éticos -->
   <rect x="1070" y="814" width="482" height="205" fill="#fff9f5" stroke="#d9b9a8" stroke-width="2" rx="9"/>
